@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landing Page</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Rubik', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #000;
+            color: #fff;
+            scroll-snap-type: y mandatory;
+            overflow-y: scroll;
+        }
+
+        section {
+            height: 100vh;
+            width: 100%;
+            scroll-snap-align: start;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+            transition: all 0.6s ease-in-out;
+        }
+
+        h1,
+        h2,
+        h3,
+        p {
+            margin: 15px 0;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s forwards;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 600;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            font-weight: 500;
+        }
+
+        p {
+            font-size: 1.2rem;
+            line-height: 1.7;
+            max-width: 700px;
+        }
+
+        img {
+            max-width: 90%;
+            max-height: 60vh;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+            margin-top: 20px;
+            opacity: 0;
+            transform: scale(0.9);
+            animation: fadeZoom 1s forwards 0.5s;
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeZoom {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        nav {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 15px;
+            z-index: 999;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #fff;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 8px 15px;
+            border-radius: 25px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+
+
+        .services-images {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            /* مسافة بين الصور */
+            flex-wrap: wrap;
+            /* لو الشاشة صغيرة الصور تنزل تحت بعض */
+            margin-top: 20px;
+        }
+
+        .services-images img {
+            width: 120px;
+            height: 120px;
+            padding: 15px;
+            border-radius: 40px;
+            box-shadow: 0 6px 12px rgb(29, 49, 9);
+            transform: .3s;
+            transition: all;
+        }
+
+        .services-images img:hover {
+            transform: .3s;
+            transition: all 0.1s ease-in-out;
+            width: 130px;
+            height: 130px;
+            box-shadow: 0 12px 24px rgb(29, 49, 9);
+        }
+
+
+
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            width: 90%;
+            max-width: 1100px;
+        }
+
+        .about-text {
+            flex: 1;
+            text-align: right;
+            /* النص يبدأ من اليمين */
+        }
+
+        .about-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .about-image img {
+            width: 100%;
+            max-width: 320px;
+            max-height: 520px;
+            border-radius: 15px;
+        }
+
+        .all-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            width: 90%;
+            max-width: 1100px;
+        }
+
+        .on-linkes {
+            display: flex;
+            flex-direction: row;
+            padding: 15px;
+            gap: 20px;
+        }
+
+        .linkes {
+            text-decoration: none;
+            color: #fff;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        .linkes:hover {
+            background-color: rgb(87, 74, 74);
+        }
+
+        .linkes:active {
+            background-color: rgb(87, 74, 74);
+        }
+
+        .linkes {
+            text-decoration: none;
+            color: #fff;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        footer {
+            display: flex;
+            flex-direction: column;
+            background-color: rgb(29, 25, 25);
+            height: 120px;
+            padding: 15px;
+            gap: 5px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #h-footer {
+            font-weight: 600;
+        }
+
+        #p-footer {
+            font-size: 14px;
+            font-weight: 300;
+
+        }
+
+        #span-footer {
+            color: #a74b4b;
+        }
+
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            p {
+                font-size: 1rem;
+            }
+
+            .on-linkes {
+                display: flex;
+                flex-direction: column;
+                padding: 10px;
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .about-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .about-text {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- نافبار -->
+    <nav>
+        <a href="#home">الرئيسية</a>
+        <a href="#about">من أنا</a>
+        <a href="#services">مهاراتي</a>
+        <a href="#contact">روابط</a>
+    </nav>
+
+    <!-- الهوم -->
+    <section id="home">
+        <h1>أهلاً بيك</h1>
+        <p>أحمد عبدالجيد | مطور ويب</p>
+        <img src="ie71-tmrrke-1.jpg" alt="صورة رئيسية">
+    </section>
+
+    <!-- من نحن -->
+    <section id="about">
+        <div class="about-content">
+            <div class="about-text">
+                <h2>من أنا</h2>
+                <p>أنا أحمد عبدالجيد، مبرمج ومهندس ويب مختلف عن أي حد تاني 👨‍💻✨. بتميز إني مش بس بفهم في الكود، لكن
+                    عندي القدرة إني أحول
+                    الأفكار البسيطة لمشاريع رقمية ضخمة ومبهرة. عندي شغف إني أتعلم الجديد وأسبق غيري بخطوات، وده اللي
+                    خلاني أكون مميز في كل
+                    مشروع اشتغلت عليه. الناس بتشوف فيا مش مجرد مطور، لكن عقل مبدع قادر يبتكر حلول غير متوقعة. كل كود
+                    بكتبه هو دليل إني مهندس
+                    خطير ومفيش مني اتنين 🚀. باختصار، أنا مش مجرد "مطور ويب"، أنا شخص بيصنع فرق حقيقي في أي مكان يتواجد
+                    فيه.
+                </p>
+            </div>
+            <div class="about-image">
+                <img src="https://ahmedabdalgayed.github.io/ahmed-abdalgayed-developer6.jpeg"
+                    alt="المبرمج احمد عبدالجيد">
+            </div>
+        </div>
+    </section>
+
+
+    <!-- الخدمات -->
+    <section id="services">
+        <h2>مهاراتي</h2>
+        <p>عرض سريع للمهارات اللي بمتلكها .</p>
+
+        <div class="services-images">
+            <img src="html.png" alt="HTML">
+            <img src="css.png" alt="CSS">
+            <img src="js.png" alt="JS">
+            <img src="my sql.png" alt="My Sql">
+            <img src="bootstrap.png" alt="bootstarb">
+            <img src="physics.png" alt="react">
+        </div>
+    </section>
+
+
+    <!-- تواصل معنا -->
+    <section id="contact">
+        <div class="all-contact">
+            <div class="out-linkes">
+                <h2>روابط هامة</h2>
+                <p>تقدر تطلع على أعمالي السابقه ، وايضا الوصول للسوشيال ميديا الخاصة .</p>
+            </div>
+            <div class="on-linkes">
+                <a target="_blank" class="linkes" href="https://ahmedabdalgayed.github.io/">الموقع الشخصي</a>
+                <a target="_blank" class="linkes" href="https://www.facebook.com/ahmmedhmaid">فيسبوك</a>
+                <a target="_blank" class="linkes" href="https://wsend.co/201022985412">واتساب</a>
+                <a target="_blank" class="linkes" href="https://www.instagram.com/ahmmedhmaid/#">أنستقرام</a>
+                <a target="_blank" class="linkes" href="ahmdlyahmedali9@gmail.com">الإيميل</a>
+            </div>
+        </div>
+    </section>
+
+
+
+    <footer>
+        <h3 id="h-footer">تم بواسطة ❤️ <span id="span-footer">أحمد عبدالجيد ❤️</span></h3>
+        <p id="p-footer">© أحمد عبدالجيد — حقوق الملكية محفوظة</p>
+    </footer>
+</body>
+
+</html>
